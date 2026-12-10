@@ -193,6 +193,7 @@
 <p>I nuovi addestramenti registrano automaticamente il percorso effettivo dell'esperimento. Per impostazione predefinita vengono esaminate le posizioni comuni dei risultati; per risultati precedenti altrove, fare clic su Aggiungi directory alla cronologia e selezionare l'esperimento o la cartella superiore. Si registra soltanto la posizione, senza spostare o copiare file.</p>
 <p>L'elenco mostra nome, architettura, data, stato, dimensione e percorso, con filtri e ricerca. Selezionare Apri cartella esperimento o fare doppio clic su una riga. Passare il puntatore per leggere il testo troncato.</p>
 <p>I vecchi record moderni senza informazioni chiare sulla conclusione mostrano Stato sconosciuto, non un errore di addestramento. I record noti come in esecuzione, ma il cui programma è terminato, possono mostrare Esecuzione interrotta. Le normali cartelle di pesi senza metadati nativi di esperimento non vengono considerate automaticamente esperimenti di addestramento.</p>
+<p>Nella pagina Risultati del progetto o nella cronologia degli addestramenti, Esporta risultati di addestramento crea un unico ZIP con i file di addestramento e i risultati di inferenza e valutazione associati. Apri <code>results</code> per modelli, grafici e log, <code>inference</code> per immagini, maschere o tabelle delle predizioni, e <code>evaluation</code> per metriche e confronti tra soglie. Trainer associa automaticamente i risultati ottenuti con un modello dell’esperimento. Per i risultati di una versione precedente o di un altro programma, apri il menu accanto al pulsante di esportazione, scegli l’opzione per associare risultati di inferenza o di valutazione esistenti e seleziona la cartella dei risultati.</p>
 <h2 id="effetti-delleliminazione">Effetti dell'eliminazione<a class="headerlink" href="#effetti-delleliminazione" title="Permanent link">&para;</a></h2>
 <p>Elimina record e file di addestramento rimuove <strong>l'intera cartella dell'esperimento</strong>, inclusi checkpoint, modelli esportati, log e grafici. La conferma mostra percorso e dimensione e seleziona inizialmente Annulla. L'eliminazione è irreversibile. Se la cartella non esiste più, viene rimossa solo la voce dall'indice.</p>
 <p>La pulizia è bloccata durante addestramento, esportazione o inferenza. Durante la pulizia non si possono avviare nuove attività e l'uscita deve attendere il completamento. I controlli proteggono directory del programma, ambienti, dataset richiamati dalle configurazioni, collegamenti a directory ed esperimenti annidati.</p>
@@ -203,7 +204,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.1 / Build 20261123.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
+<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.4 / Build 20261210.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
 
         </footer>
 
@@ -214,7 +215,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
+<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

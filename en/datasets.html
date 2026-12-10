@@ -177,6 +177,10 @@
 
             <li class="nav-item" data-bs-level="1"><a href="#dataset-preparation" class="nav-link">Dataset preparation</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#atsvision-scout-text-guided-screening" class="nav-link">ATSVision Scout text-guided screening</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#modern-object-detection-instance-segmentation-and-oriented-object-detection" class="nav-link">Modern object detection, instance segmentation and oriented object detection</a>
               <ul class="nav flex-column">
               </ul>
@@ -205,6 +209,11 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="dataset-preparation">Dataset preparation<a class="headerlink" href="#dataset-preparation" title="Permanent link">&para;</a></h1>
+<h2 id="atsvision-scout-text-guided-screening">ATSVision Scout text-guided screening<a class="headerlink" href="#atsvision-scout-text-guided-screening" title="Permanent link">&para;</a></h2>
+<p>Import images on the project Dataset page and open Text-guided screening. Enter one target, such as a crack. Common defect names use built-in English prompts. For custom defects, add an English phrase. Select CPU or an available NVIDIA GPU, set the candidate threshold, and start. Screening runs offline. Overlapping tiles retain fine detail and take more time.</p>
+<p>Candidate images are ranked by score. Images without a match remain pending review. Uncheck false-positive boxes in the preview. In object detection projects, confirm to save checked rectangles. In anomaly projects, confirm NG to place the image in the test set. In classification, segmentation, and oriented-box projects, open the image for manual annotation. Screening itself leaves project annotations untouched.</p>
+<p>After screening, expand Candidate labels to see the number of boxes for each label in this run. Check Hide next to a label to exclude all boxes with that label from previews and saved annotations. Uncheck it to show them again. Boxes you unchecked individually stay unchecked.</p>
+<p>In Offline vocabulary, choose a common defect or browse by category. Search covers all categories and matches aliases and English prompts. Selecting a term fills in the screening target and English prompt. You can edit either field independently. Saved object detection labels use the screening target as their class name. Missing screws, wrong parts, reversed parts and missing labels are screened from visible cues. Compare candidates against a reference part and manually check position, quantity or orientation.</p>
 <h2 id="modern-object-detection-instance-segmentation-and-oriented-object-detection">Modern object detection, instance segmentation and oriented object detection<a class="headerlink" href="#modern-object-detection-instance-segmentation-and-oriented-object-detection" title="Permanent link">&para;</a></h2>
 <p>Select the dataset root containing <code>data.yaml</code>; the oriented detection page also accepts a YAML path. YAML specifies training, validation and class mapping. Images and labels must correspond; class IDs start at 0 and match the class list.</p>
 <pre><code class="language-text">dataset/
@@ -267,7 +276,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.1 / Build 20261123.1 · Verify parameters against the effective experiment configuration and logs</p>
+<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.4 / Build 20261210.1 · Verify parameters against the effective experiment configuration and logs</p>
 
         </footer>
 
@@ -278,7 +287,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

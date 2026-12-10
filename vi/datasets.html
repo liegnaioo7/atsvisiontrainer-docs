@@ -177,6 +177,10 @@
 
             <li class="nav-item" data-bs-level="1"><a href="#chuan-bi-tap-du-lieu" class="nav-link">Chuẩn bị tập dữ liệu</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#sang-loc-theo-van-ban-voi-atsvision-scout" class="nav-link">Sàng lọc theo văn bản với ATSVision Scout</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#phat-hien-oi-tuong-phan-oan-thuc-the-va-phat-hien-hop-xoay-hien-ai" class="nav-link">Phát hiện đối tượng, phân đoạn thực thể và phát hiện hộp xoay hiện đại</a>
               <ul class="nav flex-column">
               </ul>
@@ -205,6 +209,11 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="chuan-bi-tap-du-lieu">Chuẩn bị tập dữ liệu<a class="headerlink" href="#chuan-bi-tap-du-lieu" title="Permanent link">&para;</a></h1>
+<h2 id="sang-loc-theo-van-ban-voi-atsvision-scout">Sàng lọc theo văn bản với ATSVision Scout<a class="headerlink" href="#sang-loc-theo-van-ban-voi-atsvision-scout" title="Permanent link">&para;</a></h2>
+<p>Nhập ảnh trên trang tập dữ liệu của dự án và mở Sàng lọc theo văn bản. Nhập một đối tượng như vết nứt. Các lỗi phổ biến dùng lời nhắc tiếng Anh có sẵn. Với lỗi tùy chỉnh, hãy thêm cụm từ tiếng Anh. Chọn CPU hoặc GPU NVIDIA khả dụng, đặt ngưỡng ứng viên và bắt đầu. Sàng lọc chạy ngoại tuyến. Ô ảnh chồng lấn giữ chi tiết nhỏ và cần thêm thời gian.</p>
+<p>Ảnh nghi vấn được xếp theo điểm. Ảnh không khớp vẫn chờ xem lại. Bỏ chọn khung báo nhầm trong bản xem trước. Với dự án phát hiện đối tượng, xác nhận để lưu các khung chữ nhật đã chọn. Với dự án bất thường, xác nhận NG để đưa ảnh vào tập kiểm tra. Với phân loại, phân đoạn và hộp xoay, hãy mở ảnh để gán nhãn thủ công. Việc chạy sàng lọc giữ nguyên nhãn của dự án.</p>
+<p>Sau khi sàng lọc, mở mục Nhãn ứng viên để xem số khung theo từng nhãn trong lần chạy này. Đánh dấu Ẩn bên cạnh một nhãn để loại tất cả các khung mang nhãn đó khỏi bản xem trước và phần lưu nhãn. Bỏ dấu để hiển thị lại. Các khung đã bỏ chọn riêng vẫn giữ nguyên trạng thái.</p>
+<p>Trong Từ điển ngoại tuyến, hãy chọn lỗi thường gặp hoặc duyệt theo nhóm. Tìm kiếm trên tất cả các nhóm hỗ trợ cả từ đồng nghĩa và lời nhắc tiếng Anh. Khi chọn một mục, hệ thống điền đối tượng sàng lọc và lời nhắc tiếng Anh. Có thể sửa riêng từng trường. Khi lưu nhãn phát hiện đối tượng, tên đối tượng sàng lọc được dùng làm tên lớp. Với thiếu vít, lắp sai, lắp ngược hoặc thiếu nhãn, hệ thống đề xuất ứng viên dựa trên dấu hiệu nhìn thấy. Hãy đối chiếu với mẫu chuẩn và kiểm tra thủ công vị trí, số lượng hoặc hướng.</p>
 <h2 id="phat-hien-oi-tuong-phan-oan-thuc-the-va-phat-hien-hop-xoay-hien-ai">Phát hiện đối tượng, phân đoạn thực thể và phát hiện hộp xoay hiện đại<a class="headerlink" href="#phat-hien-oi-tuong-phan-oan-thuc-the-va-phat-hien-hop-xoay-hien-ai" title="Permanent link">&para;</a></h2>
 <p>Chọn thư mục gốc của tập dữ liệu có <code>data.yaml</code>. Trang phát hiện hộp xoay cũng cho nhập đường dẫn YAML. YAML khai báo tập huấn luyện, tập xác thực và ánh xạ lớp. Mỗi ảnh cần nhãn tương ứng. Mã lớp bắt đầu từ 0 và phải khớp danh sách lớp.</p>
 <pre><code class="language-text">dataset/
@@ -267,7 +276,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">Tài liệu ATSVisionTrainer · Windows · V1.0.1 / Build 20261123.1 · Đối chiếu tham số với cấu hình cuối cùng và nhật ký của lần chạy</p>
+<hr><p class="help-footer">Tài liệu ATSVisionTrainer · Windows · V1.0.4 / Build 20261210.1 · Đối chiếu tham số với cấu hình cuối cùng và nhật ký của lần chạy</p>
 
         </footer>
 
@@ -278,7 +287,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "T\u00e0i li\u1ec7u ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 \u0110\u1ed1i chi\u1ebfu tham s\u1ed1 v\u1edbi c\u1ea5u h\u00ecnh cu\u1ed1i c\u00f9ng v\u00e0 nh\u1eadt k\u00fd c\u1ee7a l\u1ea7n ch\u1ea1y", "found": "T\u00ecm th\u1ea5y {0} k\u1ebft qu\u1ea3", "language": "Ng\u00f4n ng\u1eef t\u00e0i li\u1ec7u", "missing_body": "D\u00f9ng thanh \u0111i\u1ec1u h\u01b0\u1edbng ho\u1eb7c quay l\u1ea1i trang ch\u1ee7 tr\u1ee3 gi\u00fap.", "missing_title": "Kh\u00f4ng t\u00ecm th\u1ea5y trang tr\u1ee3 gi\u00fap", "not_found": "Kh\u00f4ng t\u00ecm th\u1ea5y k\u1ebft qu\u1ea3. H\u00e3y th\u1eed t\u1eeb kh\u00f3a kh\u00e1c.", "search_error": "Kh\u00f4ng t\u1ea3i \u0111\u01b0\u1ee3c ch\u1ec9 m\u1ee5c t\u00ecm ki\u1ebfm. H\u00e3y ki\u1ec3m tra k\u1ebft n\u1ed1i v\u00e0 t\u1ea3i l\u1ea1i trang."};</script>
+<script>window.helpTranslations = {"footer": "T\u00e0i li\u1ec7u ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 \u0110\u1ed1i chi\u1ebfu tham s\u1ed1 v\u1edbi c\u1ea5u h\u00ecnh cu\u1ed1i c\u00f9ng v\u00e0 nh\u1eadt k\u00fd c\u1ee7a l\u1ea7n ch\u1ea1y", "found": "T\u00ecm th\u1ea5y {0} k\u1ebft qu\u1ea3", "language": "Ng\u00f4n ng\u1eef t\u00e0i li\u1ec7u", "missing_body": "D\u00f9ng thanh \u0111i\u1ec1u h\u01b0\u1edbng ho\u1eb7c quay l\u1ea1i trang ch\u1ee7 tr\u1ee3 gi\u00fap.", "missing_title": "Kh\u00f4ng t\u00ecm th\u1ea5y trang tr\u1ee3 gi\u00fap", "not_found": "Kh\u00f4ng t\u00ecm th\u1ea5y k\u1ebft qu\u1ea3. H\u00e3y th\u1eed t\u1eeb kh\u00f3a kh\u00e1c.", "search_error": "Kh\u00f4ng t\u1ea3i \u0111\u01b0\u1ee3c ch\u1ec9 m\u1ee5c t\u00ecm ki\u1ebfm. H\u00e3y ki\u1ec3m tra k\u1ebft n\u1ed1i v\u00e0 t\u1ea3i l\u1ea1i trang."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

@@ -242,7 +242,7 @@
 <p>软件生成的现代分类 PT/ONNX 内含中心裁剪预处理元数据，软件推理会读取；只有 ONNX 外部推理程序不会因为旁边存在 JSON 就自动应用预处理，仍需部署方正确实现。</p>
 <p>经典分类从配置的 Infer 预处理和类别映射读取；经典检测使用匹配的 TestReader。任意外部权重若缺少对应训练配置，仅靠文件扩展名不能还原正确预处理。</p>
 <h2 id="_5">输出目录<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>现代推理不指定输出目录时由模型任务决定默认位置；显式指定目录时直接保存到该目录，允许复用，注意同名结果可能被覆盖。</p>
+<p>现代推理不指定输出目录时由模型任务决定默认位置。选择输出目录后，每次推理都会在该目录下创建独立的结果子目录，保留前几次的结果。</p>
 <p>经典和异常检测推理在输出根目录下新建独立实验目录，保存可视化及结构化结果。实际输出路径以完成日志为准。</p>
 <h2 id="_6">训练自动导出<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>
@@ -267,7 +267,7 @@
 </tr>
 <tr>
 <td>异常检测</td>
-<td>自包含 <code>model.patchcore.pt</code>，使用异常检测推理流程</td>
+<td>自包含 ATSAnomaly 模型，Swift 保存为 <code>model.swift.pt</code>。使用异常检测推理流程。</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer 在线文档 · Windows 版 · V1.0.1 / Build 20261123.1 · 参数以实验最终配置和日志为准</p>
+<hr><p class="help-footer">ATSVisionTrainer 在线文档 · Windows 版 · V1.0.4 / Build 20261210.1 · 参数以实验最终配置和日志为准</p>
 
         </footer>
 
@@ -289,7 +289,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u5728\u7ebf\u6587\u6863 \u00b7 Windows \u7248 \u00b7 V1.0.1 / Build 20261123.1 \u00b7 \u53c2\u6570\u4ee5\u5b9e\u9a8c\u6700\u7ec8\u914d\u7f6e\u548c\u65e5\u5fd7\u4e3a\u51c6", "found": "\u627e\u5230 {0} \u6761\u7ed3\u679c", "language": "\u6587\u6863\u8bed\u8a00", "missing_body": "\u8bf7\u4ece\u5de6\u4fa7\u5bfc\u822a\u6216\u5e2e\u52a9\u9996\u9875\u8fdb\u5165\u3002", "missing_title": "\u6ca1\u6709\u627e\u5230\u8fd9\u4e2a\u5e2e\u52a9\u9875\u9762", "not_found": "\u672a\u627e\u5230\u5339\u914d\u5185\u5bb9\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002", "search_error": "\u65e0\u6cd5\u8bfb\u53d6\u641c\u7d22\u7d22\u5f15\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u5237\u65b0\u9875\u9762\u3002"};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u5728\u7ebf\u6587\u6863 \u00b7 Windows \u7248 \u00b7 V1.0.4 / Build 20261210.1 \u00b7 \u53c2\u6570\u4ee5\u5b9e\u9a8c\u6700\u7ec8\u914d\u7f6e\u548c\u65e5\u5fd7\u4e3a\u51c6", "found": "\u627e\u5230 {0} \u6761\u7ed3\u679c", "language": "\u6587\u6863\u8bed\u8a00", "missing_body": "\u8bf7\u4ece\u5de6\u4fa7\u5bfc\u822a\u6216\u5e2e\u52a9\u9996\u9875\u8fdb\u5165\u3002", "missing_title": "\u6ca1\u6709\u627e\u5230\u8fd9\u4e2a\u5e2e\u52a9\u9875\u9762", "not_found": "\u672a\u627e\u5230\u5339\u914d\u5185\u5bb9\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002", "search_error": "\u65e0\u6cd5\u8bfb\u53d6\u641c\u7d22\u7d22\u5f15\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u5237\u65b0\u9875\u9762\u3002"};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

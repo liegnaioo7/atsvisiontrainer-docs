@@ -177,6 +177,10 @@
 
             <li class="nav-item" data-bs-level="1"><a href="#preparazione-dei-dataset" class="nav-link">Preparazione dei dataset</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#esame-guidato-dal-testo-con-atsvision-scout" class="nav-link">Esame guidato dal testo con ATSVision Scout</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#rilevamento-oggetti-segmentazione-di-istanze-e-rilevamento-orientato-moderni" class="nav-link">Rilevamento oggetti, segmentazione di istanze e rilevamento orientato moderni</a>
               <ul class="nav flex-column">
               </ul>
@@ -205,6 +209,11 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="preparazione-dei-dataset">Preparazione dei dataset<a class="headerlink" href="#preparazione-dei-dataset" title="Permanent link">&para;</a></h1>
+<h2 id="esame-guidato-dal-testo-con-atsvision-scout">Esame guidato dal testo con ATSVision Scout<a class="headerlink" href="#esame-guidato-dal-testo-con-atsvision-scout" title="Permanent link">&para;</a></h2>
+<p>Importa le immagini nella pagina Dataset del progetto e apri Esame guidato dal testo. Inserisci un elemento, per esempio una crepa. Per i difetti comuni sono disponibili richieste in inglese predefinite. Per difetti personalizzati, inserisci una frase in inglese. Seleziona CPU o una GPU NVIDIA disponibile, imposta la soglia e avvia. L’esame è offline. I riquadri sovrapposti conservano i dettagli e richiedono più tempo.</p>
+<p>Le immagini candidate sono ordinate per punteggio. Quelle senza corrispondenze restano da verificare. Nell’anteprima deseleziona i riquadri errati. Nei progetti di rilevamento oggetti, conferma per salvare i rettangoli selezionati. Nei progetti anomalie, conferma NG per inserire l’immagine nel set di test. Nei progetti di classificazione, segmentazione e riquadri orientati, apri l’immagine per annotarla manualmente. L’esame lascia intatte le annotazioni del progetto.</p>
+<p>Al termine dell’esame, espandi Etichette candidate per vedere il numero di riquadri per etichetta. Seleziona Nascondi accanto a un’etichetta per escluderne tutti i riquadri dall’anteprima e dal salvataggio delle annotazioni. Deseleziona la voce per mostrarli di nuovo. I riquadri deselezionati singolarmente restano deselezionati.</p>
+<p>Nel Vocabolario offline, seleziona un difetto comune o sfoglia le categorie. La ricerca copre tutte le categorie e trova sinonimi e prompt in inglese. La selezione compila l’oggetto della verifica e il prompt in inglese. Puoi modificare i due campi separatamente. Nelle annotazioni di rilevamento oggetti, il nome della classe corrisponde all’oggetto della verifica. Per viti o etichette mancanti e componenti errati o invertiti, il sistema propone candidati in base a indizi visibili. Confrontali con un campione di riferimento e verifica manualmente posizione, quantità o orientamento.</p>
 <h2 id="rilevamento-oggetti-segmentazione-di-istanze-e-rilevamento-orientato-moderni">Rilevamento oggetti, segmentazione di istanze e rilevamento orientato moderni<a class="headerlink" href="#rilevamento-oggetti-segmentazione-di-istanze-e-rilevamento-orientato-moderni" title="Permanent link">&para;</a></h2>
 <p>Selezionare la radice del dataset contenente <code>data.yaml</code>; la pagina del rilevamento orientato accetta anche un percorso YAML. Lo YAML specifica addestramento, validazione e mappatura delle classi. Immagini ed etichette devono corrispondere; gli ID iniziano da 0 e coincidono con l'elenco delle classi.</p>
 <pre><code class="language-text">dataset/
@@ -267,7 +276,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.1 / Build 20261123.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
+<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.4 / Build 20261210.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
 
         </footer>
 
@@ -278,7 +287,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
+<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

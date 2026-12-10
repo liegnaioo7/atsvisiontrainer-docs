@@ -185,6 +185,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#atsanomaly-swift" class="nav-link">ATSAnomaly Swift</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#roi" class="nav-link">ROI、切片与校准</a>
               <ul class="nav flex-column">
               </ul>
@@ -197,6 +201,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_4" class="nav-link">打开异常检测算法对比</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
         </ul>
@@ -205,7 +213,7 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="atsanomaly">ATSAnomaly 异常检测<a class="headerlink" href="#atsanomaly" title="Permanent link">&para;</a></h1>
-<p>适合仅使用正常 OK 图片建立特征库，再判断新图片是否偏离正常分布的场景。当前实现基于 PatchCore 方法，不按普通分类方式进行多轮梯度训练。</p>
+<p>ATSAnomaly 提供特征库和 ATSAnomaly Swift 两种架构。两者均使用 OK 产品样本建模，可选择相同的 ROI、切片和 OK/NG 评估流程。</p>
 <h2 id="_1">训练与校准数据<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>训练目录只放 OK 图片。独立校准目录也只放 OK 图；留空时按内容去重，固定随机种子 42，留出约 20% 做校准，至少需要 3 张不同图片。校准图不参与特征库构建，训练与独立校准之间内容重复会报错。</p>
 <p>仅用 OK 图估计阈值，不能据此声称已测得缺陷召回率、误检率或生产精度；需要独立 OK/NG 测试样本验证业务效果。</p>
@@ -245,7 +253,10 @@
 </tbody>
 </table>
 <p>最终核心集数量为 <code>min(核心集特征上限, max(1, int(候选特征数 × 保留比例)))</code>。特征库和图像尺寸增大通常会增加内存、显存及推理计算量。</p>
-<p>此页面没有学习率、优化器、epochs 或早停参数；进度分为正常特征提取、核心集采样和 OK 阈值校准三个阶段。</p>
+<p>ATSAnomaly 特征库的进度分为正常特征提取、核心集采样和 OK 阈值校准三个阶段，无需设置学习率和轮数。</p>
+<h2 id="atsanomaly-swift">ATSAnomaly Swift<a class="headerlink" href="#atsanomaly-swift" title="Permanent link">&para;</a></h2>
+<p>在“检测架构”选择 ATSAnomaly Swift，再选择 S 小型或 M 中型。软件若找到对应的本地教师权重，会自动填入。S 默认使用 <code>Anomaly/teacher/swift-teacher.pth</code>，M 默认使用 <code>Anomaly/teacher/swift-teacher-m.pth</code>。也可手动选择同规格的本地文件，训练过程无需联网。模型会保存规格，推理时自动识别。</p>
+<p>Swift 默认输入尺寸 256、批大小 1、训练步数 5000、学习率 0.0001。尺寸可选 128～1024，须为 32 的倍数。可选正则化目录用于提供与产品无关的图片，须和训练、校准目录分开。留空时省略该正则项。损失和学习率按步记录，阈值由留出的 OK 图校准。</p>
 <h2 id="roi">ROI、切片与校准<a class="headerlink" href="#roi" title="Permanent link">&para;</a></h2>
 <p>点击“可视化选择 ROI”，打开与训练数据视角一致的参考图片，在图上拖动绘制矩形，并拖动边角调整大小；百分比数值和图上选区实时同步。暗色区域为检测范围之外。“完整图像”恢复全图选区，“应用 ROI”自动启用 ROI 并写回训练页面，取消保留原设置。参考图片用于定位检测区域，训练图片由训练目录决定。</p>
 <p>ROI 默认关闭，启用后按原图宽高百分比设置左、上、右、下边界，分别默认为 0、0、100、100。先裁出 ROI，再在区域内切片；切片默认关闭，启用时默认边长 512 像素、重叠比例 0.25。每块缩放到“图像尺寸”，边缘自动补齐覆盖，区域不足一块时按实际尺寸处理。重叠处取最大异常响应，热力图和掩膜还原到原图坐标；叠加图在 ROI 外保留原图，异常面积比例仅统计 ROI 内像素。</p>
@@ -254,8 +265,8 @@
 <p>ROI、切片和近邻数量保存为模型设置，推理与测试评估自动读取。环形 ROI 模型使用 v3；也支持 v2 和 v1 模型，v1 按完整图片处理。切片会增加特征提取和推理耗时，核心集大小仍受候选上限、保留比例和特征上限约束。</p>
 <h2 id="_3">阈值与推理<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>在“异常推理验证”中，可从“历史训练模型”选择已有模型，也可浏览本地模型文件。历史列表仅显示模型文件仍存在的异常检测记录；导入旧实验可在“历史训练”页面添加历史目录，再刷新模型列表。推理完成后，“本次推理结果”显示实际保存目录，点击旁边的“打开结果目录”可直接访问；输出位于“结果输出目录”下新建的时间戳子目录。</p>
-<p>模型保存为 <code>model.patchcore.pt</code>，推理位于本页面的“异常推理验证”。支持单图或图片文件夹。</p>
-<p>异常分数是特征距离，不是概率，不要求落在 0～1。图像判定倍率和像素掩膜倍率分别默认为 1：小于 1 更敏感，大于 1 更宽松。图像分数达到图像阈值判为 NG，像素倍率单独调整掩膜范围；测试评估中选定的倍率只应用到图像判定。</p>
+<p>两种模型都在本页面的“异常推理验证”打开，支持单图或图片文件夹。Swift 模型保存为 <code>model.swift.pt</code>。</p>
+<p>两种架构的异常分数含义和量纲不同，分数均不表示概率。图像判定倍率和像素掩膜倍率分别默认为 1，小于 1 更敏感，大于 1 更宽松。图像分数达到图像阈值判为 NG，像素倍率单独调整掩膜范围。测试评估中选定的倍率只应用到图像判定。</p>
 <p>结果包括 OK/NG、异常分数、热力图、叠加图、掩膜、原始分数图及 JSON/CSV。输出目录不得位于输入图片目录中，防止结果再次被当作输入。</p>
 <p>当前模型格式不是通用 ONNX、普通分类 PT 或经典推理模型；不要在主“模型推理验证”里选择它。CPU 和单张 NVIDIA GPU 均使用独立异常检测环境。</p>
 <p>推理完成后，点击“查看推理对比”并排查看原图、热力图、叠加图和掩膜。打开单张放大对比后，可按 ← / → 或点击“上一张”“下一张”，按画廊当前筛选和排序切换。</p>
@@ -264,13 +275,18 @@
 <p>倍率默认从 0.5 到 1.5，步长 0.1；按起点加步长取值，不强制追加终点，单次最多比较 201 个倍率。每张图只评分一次，每个倍率的实际阈值等于模型原始图像阈值乘以倍率，分数大于等于阈值判为 NG。评估结果用于选择后续推理倍率，模型文件不因评估而改写。</p>
 <p>NG 为正类。漏检是 NG 判为 OK，误报是 OK 判为 NG；NG 召回率为 TP / (TP + FN)，OK 误报率为 FP / (FP + TN)，NG 精确率为 TP / (TP + FP)。没有预测 NG 时精确率显示为“—”。F1 为精确率与召回率的调和平均。这里评估整张图片，不计算像素级分割精度。</p>
 <p>结果目录保存 <code>evaluation.json</code>、倍率对比表 <code>threshold_comparison.csv</code> 和逐图分数 <code>evaluation_scores.csv</code>。逐图表包含真实 OK/NG 标签、异常分数和原始倍率 1 的判定。选中对比表的一行，点击“将所选倍率用于推理”即可应用到同一模型；更换模型后须重新评估。阈值调整完成后，应再用另一份独立验收数据确认漏检与误报表现。</p>
-<p>完整范围见<a href="reference/parameters.html#anomaly">异常检测参数表</a>。</p></div>
+<p>完整范围见<a href="reference/parameters.html#anomaly">异常检测参数表</a>。</p>
+<h2 id="_4">打开异常检测算法对比<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>在侧边栏打开“异常检测算法对比”，从已标注项目载入图片，或分别选择 OK 训练、OK 测试和 NG 测试目录。软件从 OK 训练图中预留一部分用于校准，所有算法共用这一划分。完成后可按误报或漏检筛选测试图，双击对照原图与各算法热力图。选择“打开历史对比”可重新打开已保存的 <code>summary.json</code>。</p>
+<p>对比页的输入尺寸默认 256，可输入 128～512 之间的 32 倍数。各算法使用相同的输入尺寸。整图或选定的 ROI 会缩放为该尺寸的正方形。尺寸越大，通常需要更多内存和计算时间。</p>
+<p>ATSAnomaly PaDiM 使用选填的 Anomalib 2.9.0 独立运行环境，Swift S 需要本地教师权重。选择 GPU 时各算法使用同一张卡，缺少相应 CUDA 环境的算法会报告失败。矩形和环形 ROI 在三个算法中共用。热力图色阶分别根据各算法的 OK 校准数据确定，分数和阈值请查看结果报告。</p>
+<p>选中已完成的算法，点击“用于推理”可直接打开异常推理验证。点击“导出所选模型”可保存模型包。移动或分享时请保留整个文件夹，在异常推理验证中选择 <code>model.atsanomaly.json</code>。模型包中的图像判定和像素掩膜阈值会作为倍率 1 的基准。使用 PaDiM 模型包时，目标电脑也需要相应的 Anomalib 环境。</p></div>
 
             </div>
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer 在线文档 · Windows 版 · V1.0.1 / Build 20261123.1 · 参数以实验最终配置和日志为准</p>
+<hr><p class="help-footer">ATSVisionTrainer 在线文档 · Windows 版 · V1.0.4 / Build 20261210.1 · 参数以实验最终配置和日志为准</p>
 
         </footer>
 
@@ -281,7 +297,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u5728\u7ebf\u6587\u6863 \u00b7 Windows \u7248 \u00b7 V1.0.1 / Build 20261123.1 \u00b7 \u53c2\u6570\u4ee5\u5b9e\u9a8c\u6700\u7ec8\u914d\u7f6e\u548c\u65e5\u5fd7\u4e3a\u51c6", "found": "\u627e\u5230 {0} \u6761\u7ed3\u679c", "language": "\u6587\u6863\u8bed\u8a00", "missing_body": "\u8bf7\u4ece\u5de6\u4fa7\u5bfc\u822a\u6216\u5e2e\u52a9\u9996\u9875\u8fdb\u5165\u3002", "missing_title": "\u6ca1\u6709\u627e\u5230\u8fd9\u4e2a\u5e2e\u52a9\u9875\u9762", "not_found": "\u672a\u627e\u5230\u5339\u914d\u5185\u5bb9\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002", "search_error": "\u65e0\u6cd5\u8bfb\u53d6\u641c\u7d22\u7d22\u5f15\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u5237\u65b0\u9875\u9762\u3002"};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u5728\u7ebf\u6587\u6863 \u00b7 Windows \u7248 \u00b7 V1.0.4 / Build 20261210.1 \u00b7 \u53c2\u6570\u4ee5\u5b9e\u9a8c\u6700\u7ec8\u914d\u7f6e\u548c\u65e5\u5fd7\u4e3a\u51c6", "found": "\u627e\u5230 {0} \u6761\u7ed3\u679c", "language": "\u6587\u6863\u8bed\u8a00", "missing_body": "\u8bf7\u4ece\u5de6\u4fa7\u5bfc\u822a\u6216\u5e2e\u52a9\u9996\u9875\u8fdb\u5165\u3002", "missing_title": "\u6ca1\u6709\u627e\u5230\u8fd9\u4e2a\u5e2e\u52a9\u9875\u9762", "not_found": "\u672a\u627e\u5230\u5339\u914d\u5185\u5bb9\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002", "search_error": "\u65e0\u6cd5\u8bfb\u53d6\u641c\u7d22\u7d22\u5f15\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u5237\u65b0\u9875\u9762\u3002"};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

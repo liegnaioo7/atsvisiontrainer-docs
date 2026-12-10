@@ -193,6 +193,7 @@
 <p>New training runs automatically register their actual experiment paths. Common results locations are scanned by default; for older results elsewhere, click Add history directory and select the experiment folder or its parent. This registers the location without moving or copying training files.</p>
 <p>The list shows name, architecture, time, status, size and path, with architecture filters and text search. Select Open experiment folder or double-click a row. Hover to read truncated content.</p>
 <p>Older modern records without clear completion information show Status unknown, not training failure. Records with a known running state whose owning application has exited may show Run interrupted. Ordinary weight folders without native experiment metadata are not automatically treated as training experiments.</p>
+<p>Export training results, on either the project Results page or the Training History page, creates one ZIP containing the training files and linked inference and evaluation outputs. Open <code>results</code> for models, training charts and logs, <code>inference</code> for prediction images, masks or tables, and <code>evaluation</code> for evaluation metrics and threshold comparisons. Trainer links completed inferences and evaluations automatically when you use a model from the experiment. For outputs from an older release or another program, open the menu next to the export button, choose Link existing inference results or Link existing evaluation results, then select the output folder.</p>
 <h2 id="what-deletion-does">What deletion does<a class="headerlink" href="#what-deletion-does" title="Permanent link">&para;</a></h2>
 <p>Delete record and training files removes the <strong>entire experiment folder</strong>, including checkpoints, exported models, logs and charts. Confirmation shows the full path and size and defaults to cancel. Deletion is irreversible. If the folder is already gone, only the index entry is removed.</p>
 <p>Cleanup is blocked while training, export or inference is running. During cleanup, new tasks cannot start and exit must wait for completion. Protective checks cover the program directory, runtime environments, datasets referenced by configurations, directory links and nested experiments.</p>
@@ -203,7 +204,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.1 / Build 20261123.1 · Verify parameters against the effective experiment configuration and logs</p>
+<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.4 / Build 20261210.1 · Verify parameters against the effective experiment configuration and logs</p>
 
         </footer>
 
@@ -214,7 +215,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

@@ -1328,13 +1328,19 @@
 <td><code>model</code></td>
 <td><code>Not selected / use configuration</code></td>
 <td>See description (text, option or path)</td>
-<td>Anomaly inference uses the model.patchcore.pt generated during training.</td>
+<td>Select anomaly training weights or model.atsanomaly.json from a package to use the comparison thresholds.</td>
 </tr>
 <tr>
 <td><code>source</code></td>
 <td><code>Not selected / use configuration</code></td>
 <td>See description (text, option or path)</td>
 <td>Image or image folder for anomaly inference; the output directory must not be inside the input directory.</td>
+</tr>
+<tr>
+<td><code>anomalib_python</code></td>
+<td><code>Not selected / use configuration</code></td>
+<td>See description (text, option or path)</td>
+<td>Anomalib Python executable for PaDiM packages. Leave blank to locate it automatically for the selected device.</td>
 </tr>
 <tr>
 <td><code>test_ok_dir</code></td>
@@ -1403,7 +1409,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.1 / Build 20261123.1 · Verify parameters against the effective experiment configuration and logs</p>
+<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.4 / Build 20261210.1 · Verify parameters against the effective experiment configuration and logs</p>
 
         </footer>
 
@@ -1414,7 +1420,7 @@
         </script>
         <script src="../js/base.js"></script>
         <script src="../assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

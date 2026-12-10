@@ -185,6 +185,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#atsanomaly-swift" class="nav-link">ATSAnomaly Swift</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#roi-suddivisione-e-calibrazione" class="nav-link">ROI, suddivisione e calibrazione</a>
               <ul class="nav flex-column">
               </ul>
@@ -197,6 +201,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#confronto-algoritmi-anomalie" class="nav-link">Confronto algoritmi anomalie</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
         </ul>
@@ -205,7 +213,7 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="rilevamento-anomalie-atsanomaly">Rilevamento anomalie ATSAnomaly<a class="headerlink" href="#rilevamento-anomalie-atsanomaly" title="Permanent link">&para;</a></h1>
-<p>Adatto a costruire una banca delle caratteristiche usando solo immagini normali OK e a individuare nuove immagini che si discostano dalla distribuzione normale. L'implementazione attuale usa PatchCore, senza addestramento a gradiente su più epoche come nella classificazione ordinaria.</p>
+<p>ATSAnomaly offre un’architettura con banca delle caratteristiche e ATSAnomaly Swift. Entrambe apprendono da campioni OK e supportano lo stesso flusso con ROI, riquadri e valutazione OK/NG.</p>
 <h2 id="dati-di-addestramento-e-calibrazione">Dati di addestramento e calibrazione<a class="headerlink" href="#dati-di-addestramento-e-calibrazione" title="Permanent link">&para;</a></h2>
 <p>Le directory di addestramento e calibrazione indipendente devono contenere solo immagini OK. Se la calibrazione è vuota, si eliminano i duplicati per contenuto e si riserva circa il 20% con seme fisso 42; servono almeno 3 immagini distinte. Le immagini di calibrazione non entrano nella banca; duplicati tra addestramento e calibrazione indipendente causano un errore.</p>
 <p>Le soglie stimate solo su immagini OK non dimostrano richiamo dei difetti, tasso di falsi positivi o accuratezza in produzione. Verificare le prestazioni con campioni OK/NG indipendenti.</p>
@@ -245,7 +253,10 @@
 </tbody>
 </table>
 <p>La dimensione finale del coreset è <code>min(limite caratteristiche coreset, max(1, int(numero caratteristiche candidate × frazione mantenuta)))</code>. Banche delle caratteristiche e dimensioni immagine maggiori aumentano generalmente RAM, memoria GPU e calcolo richiesto per l'inferenza.</p>
-<p>Questa pagina non ha parametri di tasso di apprendimento, ottimizzatore, epochs o arresto anticipato. L'avanzamento comprende estrazione delle caratteristiche normali, campionamento del coreset e calibrazione delle soglie OK.</p>
+<p>ATSAnomaly Banca delle caratteristiche estrae le caratteristiche normali, campiona il coreset e calibra le soglie con immagini OK. Non richiede un tasso di apprendimento o un numero di epoche.</p>
+<h2 id="atsanomaly-swift">ATSAnomaly Swift<a class="headerlink" href="#atsanomaly-swift" title="Permanent link">&para;</a></h2>
+<p>Seleziona ATSAnomaly Swift in Architettura, quindi scegli S (Piccolo) o M (Medio). L’applicazione propone i pesi locali del modello docente corrispondente quando disponibili. S usa per impostazione predefinita <code>Anomaly/teacher/swift-teacher.pth</code>, M usa <code>Anomaly/teacher/swift-teacher-m.pth</code>. Puoi scegliere anche un checkpoint locale della taglia corrispondente. L’addestramento avviene offline. Il modello registra la taglia per il riconoscimento automatico in inferenza.</p>
+<p>Swift usa per impostazione predefinita dimensione 256, batch 1, 5000 passi e tasso di apprendimento 0.0001. La dimensione deve essere un multiplo di 32 tra 128 e 1024. La cartella facoltativa di regolarizzazione contiene immagini estranee al prodotto e va tenuta separata da addestramento e calibrazione. Lasciandola vuota si omette il termine. Perdita e tasso vengono registrati per passo. Le soglie sono calibrate sulle immagini OK riservate.</p>
 <h2 id="roi-suddivisione-e-calibrazione">ROI, suddivisione e calibrazione<a class="headerlink" href="#roi-suddivisione-e-calibrazione" title="Permanent link">&para;</a></h2>
 <p>Fare clic su Seleziona ROI visivamente e aprire un’immagine di riferimento con la stessa inquadratura dei dati di addestramento. Trascinare per disegnare il rettangolo, poi trascinare bordi o angoli per ridimensionarlo. Percentuali e selezione sull’immagine si aggiornano insieme. Le parti scure sono esterne alla regione di ispezione. Immagine intera ripristina la selezione completa. Applica ROI attiva la ROI e riporta la selezione nella pagina di addestramento; annullare conserva le impostazioni precedenti. L’immagine di riferimento serve a individuare l’area; le immagini di addestramento sono definite dalla cartella scelta.</p>
 <p>La ROI è disattivata per impostazione predefinita. I limiti sinistro, superiore, destro e inferiore sono percentuali delle dimensioni originali, con valori 0, 0, 100, 100. La ROI viene ritagliata prima della suddivisione. La suddivisione è disattivata per impostazione predefinita; se attiva, usa un lato di 512 pixel e sovrapposizione 0.25. Ogni riquadro viene ridimensionato all’ingresso del modello. Riquadri aggiuntivi coprono i bordi; le regioni più piccole usano le dimensioni reali. Le sovrapposizioni prendono la risposta massima. Mappe e maschere ritornano alle coordinate originali. Fuori dalla ROI la sovrapposizione conserva l’immagine originale; la quota di area anomala considera solo i pixel interni.</p>
@@ -254,8 +265,8 @@
 <p>ROI, suddivisione e numero di vicini sono salvati nel modello e caricati automaticamente per inferenza e valutazione. I modelli con ROI ad anello usano v3. Sono supportati anche v2 e v1. I modelli v1 elaborano l’intera immagine. La suddivisione aumenta i tempi di estrazione e inferenza. Il sottoinsieme è soggetto ai limiti dei candidati, del campionamento e della banca.</p>
 <h2 id="soglie-e-inferenza">Soglie e inferenza<a class="headerlink" href="#soglie-e-inferenza" title="Permanent link">&para;</a></h2>
 <p>In Inferenza delle anomalie, selezionare un modello dalla cronologia oppure un file locale. Sono elencati i record di rilevamento anomalie con un file modello ancora disponibile. Per importare esperimenti precedenti, aggiungere la relativa directory nella pagina Cronologia addestramenti, quindi aggiornare l’elenco dei modelli. Al termine dell’inferenza, Risultati dell’ultima inferenza mostra la directory effettiva; il pulsante adiacente Apri directory dei risultati consente di aprirla. Ogni esecuzione viene salvata in una nuova sottocartella con data e ora nella directory dei risultati.</p>
-<p>Il modello viene salvato come <code>model.patchcore.pt</code>. Per l'inferenza usare Verifica inferenza anomalie in questa pagina, con un'immagine singola o una cartella di immagini.</p>
-<p>I punteggi di anomalia sono distanze tra caratteristiche e non probabilità; non devono essere compresi tra 0 e 1. I moltiplicatori dell’immagine e della maschera hanno valore predefinito 1: sotto 1 sono più sensibili, sopra 1 più permissivi. Un punteggio che raggiunge la soglia dell’immagine indica NG. Il moltiplicatore dei pixel regola la maschera separatamente; il valore scelto nella valutazione si applica solo alla decisione sull’immagine.</p>
+<p>Apri entrambi i tipi di modello dalla sezione Inferenza anomalie di questa pagina. Puoi usare una singola immagine o una cartella. I modelli Swift vengono salvati come <code>model.swift.pt</code>.</p>
+<p>I punteggi delle due architetture hanno significati e scale diversi e non esprimono probabilità. I moltiplicatori per l’immagine e la maschera valgono 1 per impostazione predefinita. Sotto 1 sono più sensibili, sopra 1 più permissivi. L’immagine è NG al raggiungimento della soglia. Il moltiplicatore pixel regola la maschera. In valutazione, il moltiplicatore scelto si applica solo alla decisione sull’immagine.</p>
 <p>I risultati comprendono OK/NG, punteggi di anomalia, mappe di calore, sovrapposizioni, maschere, mappe dei punteggi originali e JSON/CSV. La directory di output non deve essere dentro quella delle immagini di input, per evitare che i risultati vengano elaborati nuovamente.</p>
 <p>Questo formato non è un modello ONNX generico, un normale PT di classificazione o un modello di inferenza classico; non selezionarlo nella pagina principale di verifica dell'inferenza. Sia la CPU sia una singola GPU NVIDIA usano l'ambiente indipendente del rilevamento anomalie.</p>
 <p>Dopo l’inferenza, apri Confronta i risultati per affiancare originali, mappe termiche, sovrapposizioni e maschere. Nella vista ingrandita, premi ← / → o fai clic su Precedente o Successiva per seguire il filtro e l’ordine correnti.</p>
@@ -264,13 +275,18 @@
 <p>I moltiplicatori predefiniti vanno da 0.5 a 1.5 con passo 0.1. I valori si ottengono aggiungendo il passo all’inizio; il valore finale non viene aggiunto automaticamente. Si possono confrontare fino a 201 moltiplicatori. Ogni immagine viene valutata una volta. La soglia effettiva è la soglia originale dell’immagine del modello moltiplicata per il moltiplicatore; un punteggio maggiore o uguale alla soglia è classificato NG. La valutazione aiuta a scegliere il moltiplicatore di inferenza senza sovrascrivere il file del modello.</p>
 <p>NG è la classe positiva. Un difetto non rilevato è un NG classificato OK; un falso allarme è un OK classificato NG. Il richiamo NG è TP / (TP + FN), il tasso di falsi allarmi sugli OK è FP / (FP + TN) e la precisione NG è TP / (TP + FP). Se nessuna immagine è classificata NG, la precisione è mostrata come “—”. F1 è la media armonica di precisione e richiamo. La valutazione riguarda le immagini e non misura l’accuratezza della segmentazione a livello di pixel.</p>
 <p>La directory dei risultati contiene <code>evaluation.json</code>, la tabella di confronto <code>threshold_comparison.csv</code> e i punteggi per immagine in <code>evaluation_scores.csv</code>. La tabella per immagine riporta l’etichetta reale OK/NG, il punteggio di anomalia e la previsione con il moltiplicatore originale 1. Selezionare una riga e usare il pulsante per applicare il moltiplicatore all’inferenza con lo stesso modello. Ripetere la valutazione se si cambia modello. Dopo aver scelto la soglia, verificare difetti non rilevati e falsi allarmi su un insieme separato di accettazione.</p>
-<p>Tutti gli intervalli sono nella <a href="reference/parameters.html#anomaly">tabella delle anomalie</a>.</p></div>
+<p>Tutti gli intervalli sono nella <a href="reference/parameters.html#anomaly">tabella delle anomalie</a>.</p>
+<h2 id="confronto-algoritmi-anomalie">Confronto algoritmi anomalie<a class="headerlink" href="#confronto-algoritmi-anomalie" title="Permanent link">&para;</a></h2>
+<p>Apri Confronto algoritmi anomalie nella barra laterale. Importa un progetto revisionato o scegli tre cartelle distinte per addestramento OK, test OK e test NG. Una parte delle immagini di addestramento OK viene riservata alla calibrazione con la stessa suddivisione per tutti gli algoritmi. Filtra falsi allarmi o difetti mancati e fai doppio clic per confrontare l’originale con le mappe. Con Apri confronto salvato puoi riaprire il file <code>summary.json</code>.</p>
+<p>La dimensione di ingresso predefinita per il confronto è 256. Sono accettati i multipli di 32 tra 128 e 512. Tutti gli algoritmi selezionati usano la stessa dimensione. L’intera immagine o la ROI selezionata viene ridimensionata a un quadrato di quella dimensione. Una dimensione maggiore richiede in genere più memoria e tempo di elaborazione.</p>
+<p>ATSAnomaly PaDiM usa un ambiente Anomalib 2.9.0 separato e facoltativo. Swift S richiede pesi del docente locali. In modalità GPU tutti gli algoritmi usano la stessa scheda; quelli senza un ambiente CUDA adatto segnalano un errore. I tre algoritmi condividono le ROI rettangolari e anulari. I colori delle mappe derivano dal set OK di calibrazione di ciascun algoritmo. Punteggi e soglie sono nel rapporto.</p>
+<p>Seleziona un algoritmo completato e scegli Usa per l’inferenza per aprire l’inferenza anomalie, oppure Esporta modello selezionato per salvare il pacchetto. Mantieni l’intera cartella quando la sposti o la condividi e seleziona <code>model.atsanomaly.json</code> nella pagina di inferenza. Le soglie del pacchetto per la decisione sull’immagine e la maschera sono i valori di base con moltiplicatore 1. Sul computer di destinazione serve anche l’ambiente Anomalib appropriato per usare PaDiM.</p></div>
 
             </div>
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.1 / Build 20261123.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
+<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.4 / Build 20261210.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
 
         </footer>
 
@@ -281,7 +297,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
+<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

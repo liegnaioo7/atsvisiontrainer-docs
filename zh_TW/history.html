@@ -193,6 +193,7 @@
 <p>新訓練自動登記實際實驗路徑。預設掃描常用結果位置；舊結果位於其他位置時，點選“新增歷史目錄”，選擇實驗目錄或上級目錄。只登記位置，不移動或複製訓練檔案。</p>
 <p>列表顯示名稱、架構、時間、狀態、大小與路徑，支援架構篩選和文字搜尋。選中後點選“開啟實驗資料夾”，也可雙擊一行。過長內容可懸停檢視。</p>
 <p>沒有明確結束資訊的舊現代記錄顯示“狀態未知”，不是訓練失敗；已知執行狀態但所屬程式已退出的記錄可能顯示“執行已中斷”。沒有原生實驗後設資料的普通權重資料夾不會自動當成訓練實驗。</p>
+<p>專案結果頁和訓練歷史頁的“匯出訓練結果”會將訓練檔案、已關聯的推論和評估結果打成一個 ZIP。開啟 <code>results</code> 檢視模型、訓練圖表和日誌，開啟 <code>inference</code> 檢視推論圖片、掩模或預測表，開啟 <code>evaluation</code> 檢視評估指標和閾值對比。透過 Trainer 使用該實驗中的模型完成推論或評估後會自動關聯。對於舊版結果或從外部程式生成的結果，點選匯出按鈕旁的箭頭，選擇“關聯已有推論結果”或“關聯已有評估結果”，然後選擇儲存結果的資料夾。</p>
 <h2 id="_2">刪除會做什麼<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>“刪除記錄及訓練檔案”會清除<strong>整個對應實驗資料夾</strong>，包括檢查點、匯出模型、日誌和圖表。確認框顯示完整路徑與大小，預設選擇取消；刪除不可撤銷。原資料夾已不存在時，僅移除索引。</p>
 <p>有訓練、匯出或推論正在執行時，不允許清理；清理期間禁止啟動新任務，並等待結束後再退出。程式目錄、依賴環境、配置引用的資料集、目錄連結以及巢狀實驗等會進行保護性檢查。</p>
@@ -203,7 +204,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer 線上文件 · Windows 版 · V1.0.1 / Build 20261123.1 · 參數以實驗最終設定和日誌為準</p>
+<hr><p class="help-footer">ATSVisionTrainer 線上文件 · Windows 版 · V1.0.4 / Build 20261210.1 · 參數以實驗最終設定和日誌為準</p>
 
         </footer>
 
@@ -214,7 +215,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u7dda\u4e0a\u6587\u4ef6 \u00b7 Windows \u7248 \u00b7 V1.0.1 / Build 20261123.1 \u00b7 \u53c3\u6578\u4ee5\u5be6\u9a57\u6700\u7d42\u8a2d\u5b9a\u548c\u65e5\u8a8c\u70ba\u6e96", "found": "\u627e\u5230 {0} \u7b46\u7d50\u679c", "language": "\u6587\u4ef6\u8a9e\u8a00", "missing_body": "\u8acb\u5f9e\u5c0e\u89bd\u6216\u8aaa\u660e\u9996\u9801\u9032\u5165\u3002", "missing_title": "\u627e\u4e0d\u5230\u6b64\u8aaa\u660e\u9801\u9762", "not_found": "\u627e\u4e0d\u5230\u7b26\u5408\u7684\u5167\u5bb9\uff0c\u8acb\u5617\u8a66\u5176\u4ed6\u95dc\u9375\u5b57\u3002", "search_error": "\u7121\u6cd5\u8b80\u53d6\u641c\u5c0b\u7d22\u5f15\uff0c\u8acb\u6aa2\u67e5\u7db2\u8def\u9023\u7dda\u4e26\u91cd\u65b0\u6574\u7406\u9801\u9762\u3002"};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u7dda\u4e0a\u6587\u4ef6 \u00b7 Windows \u7248 \u00b7 V1.0.4 / Build 20261210.1 \u00b7 \u53c3\u6578\u4ee5\u5be6\u9a57\u6700\u7d42\u8a2d\u5b9a\u548c\u65e5\u8a8c\u70ba\u6e96", "found": "\u627e\u5230 {0} \u7b46\u7d50\u679c", "language": "\u6587\u4ef6\u8a9e\u8a00", "missing_body": "\u8acb\u5f9e\u5c0e\u89bd\u6216\u8aaa\u660e\u9996\u9801\u9032\u5165\u3002", "missing_title": "\u627e\u4e0d\u5230\u6b64\u8aaa\u660e\u9801\u9762", "not_found": "\u627e\u4e0d\u5230\u7b26\u5408\u7684\u5167\u5bb9\uff0c\u8acb\u5617\u8a66\u5176\u4ed6\u95dc\u9375\u5b57\u3002", "search_error": "\u7121\u6cd5\u8b80\u53d6\u641c\u5c0b\u7d22\u5f15\uff0c\u8acb\u6aa2\u67e5\u7db2\u8def\u9023\u7dda\u4e26\u91cd\u65b0\u6574\u7406\u9801\u9762\u3002"};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

@@ -242,7 +242,7 @@
 <p>I modelli PT/ONNX di classificazione moderna generati dal software incorporano metadati di preelaborazione del ritaglio centrale, letti dall'inferenza del software. I programmi ONNX esterni non applicano automaticamente la preelaborazione solo perché esiste un JSON accanto al modello; la distribuzione deve implementarla correttamente.</p>
 <p>La classificazione classica legge preelaborazione Infer e mappatura delle classi dalla configurazione; il rilevamento classico usa il TestReader corrispondente. Per pesi esterni privi della configurazione di addestramento, la sola estensione non permette di ricostruire la preelaborazione corretta.</p>
 <h2 id="directory-di-output">Directory di output<a class="headerlink" href="#directory-di-output" title="Permanent link">&para;</a></h2>
-<p>Senza una directory di output esplicita, la posizione predefinita dipende dall'attività del modello moderno. Una directory selezionata esplicitamente viene usata direttamente e può essere riutilizzata; risultati con lo stesso nome possono essere sovrascritti.</p>
+<p>Se non selezioni una cartella di output, l’inferenza moderna usa il percorso predefinito per l’attività. Se selezioni una cartella, ogni esecuzione crea una sottocartella propria e conserva i risultati precedenti.</p>
 <p>L'inferenza classica e delle anomalie crea directory di esperimento indipendenti sotto la radice di output, salvando visualizzazioni e risultati strutturati. Il log di completamento riporta il percorso effettivo.</p>
 <h2 id="esportazione-automatica-dopo-addestramento">Esportazione automatica dopo addestramento<a class="headerlink" href="#esportazione-automatica-dopo-addestramento" title="Permanent link">&para;</a></h2>
 <table>
@@ -267,7 +267,7 @@
 </tr>
 <tr>
 <td>Rilevamento anomalie</td>
-<td><code>model.patchcore.pt</code> autonomo; usare il flusso di inferenza delle anomalie</td>
+<td>Modello ATSAnomaly autonomo. Swift salva <code>model.swift.pt</code>. Usa il flusso di inferenza anomalie.</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +278,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.1 / Build 20261123.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
+<hr><p class="help-footer">Documentazione online di ATSVisionTrainer · Windows · V1.0.4 / Build 20261210.1 · Verificare i parametri nella configurazione effettiva e nei log dell’esperimento</p>
 
         </footer>
 
@@ -289,7 +289,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
+<script>window.helpTranslations = {"footer": "Documentazione online di ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verificare i parametri nella configurazione effettiva e nei log dell\u2019esperimento", "found": "{0} risultati trovati", "language": "Lingua della documentazione", "missing_body": "Usare la navigazione oppure tornare alla pagina iniziale.", "missing_title": "Pagina della guida non trovata", "not_found": "Nessun contenuto corrispondente. Provare un\u2019altra parola chiave.", "search_error": "Impossibile caricare l\u2019indice di ricerca. Verificare la connessione e ricaricare la pagina."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

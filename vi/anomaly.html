@@ -185,6 +185,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#atsanomaly-swift" class="nav-link">ATSAnomaly Swift</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#roi-chia-o-va-hieu-chuan" class="nav-link">ROI, chia ô và hiệu chuẩn</a>
               <ul class="nav flex-column">
               </ul>
@@ -197,6 +201,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#so-sanh-thuat-toan-bat-thuong" class="nav-link">So sánh thuật toán bất thường</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
         </ul>
@@ -205,7 +213,7 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="phat-hien-bat-thuong-atsanomaly">Phát hiện bất thường ATSAnomaly<a class="headerlink" href="#phat-hien-bat-thuong-atsanomaly" title="Permanent link">&para;</a></h1>
-<p>Dùng ảnh OK để xây dựng kho đặc trưng bình thường và phát hiện ảnh mới lệch khỏi phân bố này. Ứng dụng dựa trên phương pháp PatchCore.</p>
+<p>ATSAnomaly có kiến trúc ngân hàng đặc trưng và ATSAnomaly Swift. Cả hai học từ mẫu sản phẩm OK và dùng chung quy trình ROI, chia ô và đánh giá OK/NG.</p>
 <h2 id="du-lieu-huan-luyen-va-can-chinh">Dữ liệu huấn luyện và cân chỉnh<a class="headerlink" href="#du-lieu-huan-luyen-va-can-chinh" title="Permanent link">&para;</a></h2>
 <p>Cả thư mục huấn luyện và hiệu chuẩn riêng chỉ chứa ảnh OK. Nếu bỏ trống thư mục hiệu chuẩn, ứng dụng loại ảnh trùng nội dung, dùng hạt giống 42 và dành khoảng 20% ảnh để hiệu chuẩn. Cần ít nhất 3 ảnh khác nhau. Ảnh hiệu chuẩn không vào kho đặc trưng. Ảnh trùng giữa hai tập gây lỗi.</p>
 <p>Ngưỡng ước lượng từ ảnh OK không cho biết độ thu hồi lỗi, tỷ lệ báo nhầm hoặc độ chính xác trong sản xuất. Hãy kiểm tra với tập ảnh OK/NG độc lập.</p>
@@ -245,7 +253,10 @@
 </tbody>
 </table>
 <p>Kích cỡ lõi cuối cùng là <code>min(coreset feature limit, max(1, int(candidate feature count × retention fraction)))</code>Ngân hàng bộ nhớ lớn hơn và kích cỡ hình ảnh thường tăng khả năng sử dụng RAM, bộ nhớ GPU và yêu cầu tính toán từ tính.</p>
-<p>Phương pháp này không có tốc độ học, bộ tối ưu, epochs hay dừng sớm. Tiến độ gồm trích xuất đặc trưng bình thường, lấy mẫu tập đại diện và hiệu chuẩn ngưỡng bằng ảnh OK.</p>
+<p>Ngân hàng đặc trưng ATSAnomaly trích xuất đặc trưng bình thường, lấy mẫu tập đại diện rồi hiệu chuẩn ngưỡng OK. Không cần đặt tốc độ học hoặc số vòng.</p>
+<h2 id="atsanomaly-swift">ATSAnomaly Swift<a class="headerlink" href="#atsanomaly-swift" title="Permanent link">&para;</a></h2>
+<p>Chọn ATSAnomaly Swift trong mục kiến trúc, rồi chọn S (Nhỏ) hoặc M (Trung bình). Ứng dụng tự điền trọng số giáo viên cục bộ tương ứng nếu tìm thấy. S mặc định dùng <code>Anomaly/teacher/swift-teacher.pth</code>, M dùng <code>Anomaly/teacher/swift-teacher-m.pth</code>. Bạn cũng có thể chọn tệp cục bộ đúng kích cỡ. Huấn luyện không cần mạng. Kích cỡ được lưu trong mô hình và tự động nhận biết khi suy luận.</p>
+<p>Swift mặc định dùng kích thước 256, lô 1, 5000 bước và tốc độ học 0.0001. Kích thước phải từ 128 đến 1024 và là bội số của 32. Thư mục điều chuẩn tùy chọn chứa ảnh không liên quan đến sản phẩm và phải tách khỏi tập huấn luyện, hiệu chuẩn. Để trống để bỏ qua thành phần này. Hàm mất mát và tốc độ học được ghi theo bước. Dùng ảnh OK giữ riêng để hiệu chuẩn ngưỡng.</p>
 <h2 id="roi-chia-o-va-hieu-chuan">ROI, chia ô và hiệu chuẩn<a class="headerlink" href="#roi-chia-o-va-hieu-chuan" title="Permanent link">&para;</a></h2>
 <p>Nhấn Chọn ROI trực quan và mở ảnh tham chiếu có cùng góc chụp với dữ liệu huấn luyện. Kéo để vẽ hình chữ nhật, kéo cạnh hoặc góc để đổi kích thước. Giá trị phần trăm và vùng chọn trên ảnh được đồng bộ theo thời gian thực. Vùng tối nằm ngoài phạm vi kiểm tra. Toàn bộ ảnh khôi phục vùng chọn toàn ảnh. Áp dụng ROI bật ROI và ghi vùng chọn về trang huấn luyện; hủy giữ nguyên thiết lập trước đó. Ảnh tham chiếu dùng để xác định vùng kiểm tra; ảnh huấn luyện do thư mục huấn luyện quyết định.</p>
 <p>ROI mặc định tắt. Biên trái, trên, phải, dưới tính theo phần trăm kích thước ảnh gốc, mặc định 0, 0, 100, 100. ROI được cắt trước khi chia ô. Chia ô mặc định tắt; khi bật, cạnh ô mặc định 512 điểm ảnh và tỷ lệ chồng lấp 0.25. Mỗi ô được đổi về kích thước đầu vào mô hình. Bổ sung ô sát biên để phủ kín; vùng nhỏ hơn ô dùng kích thước thực. Vùng chồng lấp lấy đáp ứng lớn nhất. Bản đồ nhiệt và mặt nạ được đưa về tọa độ ảnh gốc. Ảnh phủ giữ nguyên ảnh gốc ngoài ROI; tỷ lệ diện tích bất thường chỉ tính các điểm ảnh trong ROI.</p>
@@ -254,8 +265,8 @@
 <p>ROI, cấu hình chia ô và số láng giềng được lưu trong mô hình và tự động đọc khi suy luận hoặc đánh giá. Mô hình ROI hình vành dùng v3. Phần mềm cũng đọc được v2 và v1. Mô hình v1 xử lý toàn ảnh. Chia ô làm tăng thời gian trích xuất và suy luận. Tập đặc trưng chịu giới hạn số ứng viên, tỷ lệ lấy mẫu và dung lượng kho.</p>
 <h2 id="nguong-va-suy-luan">Ngưỡng và suy luận<a class="headerlink" href="#nguong-va-suy-luan" title="Permanent link">&para;</a></h2>
 <p>Trong mục suy luận bất thường, chọn mô hình từ lịch sử huấn luyện hoặc duyệt đến tệp mô hình cục bộ. Danh sách chỉ hiển thị các bản ghi phát hiện bất thường có tệp mô hình còn tồn tại. Để nhập các lần chạy cũ, thêm thư mục lịch sử trên trang Lịch sử huấn luyện rồi làm mới danh sách mô hình. Sau khi suy luận hoàn tất, ô kết quả suy luận gần nhất hiển thị thư mục lưu thực tế. Nhấn nút bên cạnh để mở thư mục đó. Mỗi lần chạy được lưu trong một thư mục con mới có dấu thời gian bên trong thư mục kết quả.</p>
-<p>Mô hình được lưu dưới tên <code>model.patchcore.pt</code>. Mở Kiểm tra suy luận phát hiện bất thường trong cùng trang rồi chọn một ảnh hoặc thư mục ảnh.</p>
-<p>Điểm bất thường là khoảng cách đặc trưng, không phải xác suất, nên không bắt buộc nằm trong 0–1. Hệ số phán định ảnh và mặt nạ đều mặc định 1: dưới 1 nhạy hơn, trên 1 ít nhạy hơn. Điểm đạt ngưỡng ảnh được phán định NG. Hệ số điểm ảnh điều chỉnh mặt nạ riêng; hệ số chọn trong đánh giá chỉ áp dụng cho phán định ảnh.</p>
+<p>Mở cả hai loại mô hình trong mục suy luận bất thường trên trang này. Có thể chọn một ảnh hoặc thư mục ảnh. Mô hình Swift được lưu thành <code>model.swift.pt</code>.</p>
+<p>Điểm bất thường khác nhau về ý nghĩa và thang đo giữa các kiến trúc, và không biểu thị xác suất. Hệ số ảnh và hệ số mặt nạ đều mặc định là 1. Dưới 1 sẽ nhạy hơn, trên 1 sẽ ít nhạy hơn. Ảnh đạt ngưỡng ảnh được xem là NG. Hệ số điểm ảnh điều chỉnh mặt nạ. Hệ số chọn trong đánh giá chỉ áp dụng cho quyết định theo ảnh.</p>
 <p>Kết quả gồm OK/NG, điểm bất thường, bản đồ nhiệt, ảnh chồng, mặt nạ, bản đồ điểm gốc và JSON/CSV. Đặt thư mục đầu ra ngoài thư mục ảnh đầu vào để ứng dụng không đọc lại kết quả.</p>
 <p>Mô hình bất thường có định dạng riêng. Hãy chạy suy luận trong trang phát hiện bất thường. Định dạng này khác với ONNX, PT phân loại và mô hình suy luận cổ điển. CPU hoặc một GPU NVIDIA đã chọn đều dùng môi trường phát hiện bất thường riêng.</p>
 <p>Sau khi suy luận, mở So sánh kết quả để xem ảnh gốc, bản đồ nhiệt, ảnh chồng lớp và mặt nạ cạnh nhau. Trong chế độ phóng to, dùng ← / → hoặc các nút Ảnh trước và Ảnh sau để duyệt theo bộ lọc và thứ tự hiện tại.</p>
@@ -264,13 +275,18 @@
 <p>Hệ số mặc định từ 0.5 đến 1.5, bước 0.1. Các giá trị được tạo bằng cách cộng bước vào giá trị bắt đầu; giá trị kết thúc không được tự động thêm vào. Có thể so sánh tối đa 201 hệ số. Mỗi ảnh chỉ được tính điểm một lần. Ngưỡng thực tế bằng ngưỡng ảnh gốc của mô hình nhân với hệ số; điểm lớn hơn hoặc bằng ngưỡng được phân loại NG. Đánh giá giúp chọn hệ số suy luận và không ghi đè tệp mô hình.</p>
 <p>NG là lớp dương. Bỏ sót là NG bị phân loại thành OK; báo nhầm là OK bị phân loại thành NG. Độ bao phủ NG bằng TP / (TP + FN), tỷ lệ báo nhầm trên OK bằng FP / (FP + TN), và độ chính xác NG bằng TP / (TP + FP). Khi không có ảnh nào được dự đoán là NG, độ chính xác hiển thị “—”. F1 là trung bình điều hòa của độ chính xác và độ bao phủ. Đánh giá ở cấp độ ảnh, không đo độ chính xác phân đoạn từng điểm ảnh.</p>
 <p>Thư mục kết quả chứa <code>evaluation.json</code>, bảng so sánh ngưỡng <code>threshold_comparison.csv</code> và điểm từng ảnh <code>evaluation_scores.csv</code>. Bảng từng ảnh ghi nhãn OK/NG thật, điểm bất thường và kết quả tại hệ số gốc 1. Chọn một hàng rồi nhấn nút dùng hệ số đã chọn để suy luận với cùng mô hình. Đánh giá lại sau khi đổi mô hình. Sau khi chọn ngưỡng, kiểm tra số lỗi bỏ sót và báo nhầm trên một tập nghiệm thu độc lập khác.</p>
-<p>Xem đầy đủ các phạm vi trong <a href="reference/parameters.html#anomaly">bảng tham số phát hiện bất thường</a>.</p></div>
+<p>Xem đầy đủ các phạm vi trong <a href="reference/parameters.html#anomaly">bảng tham số phát hiện bất thường</a>.</p>
+<h2 id="so-sanh-thuat-toan-bat-thuong">So sánh thuật toán bất thường<a class="headerlink" href="#so-sanh-thuat-toan-bat-thuong" title="Permanent link">&para;</a></h2>
+<p>Mở So sánh thuật toán bất thường ở thanh bên. Nhập dự án đã duyệt hoặc chọn ba thư mục riêng cho ảnh OK huấn luyện, OK kiểm thử và NG kiểm thử. Một phần ảnh OK huấn luyện được giữ lại để hiệu chuẩn, và tất cả thuật toán dùng cùng cách chia. Lọc theo báo nhầm hoặc bỏ sót, rồi nhấp đúp để đối chiếu ảnh gốc với từng bản đồ nhiệt. Dùng Mở bản so sánh đã lưu để mở lại <code>summary.json</code>.</p>
+<p>Kích thước đầu vào mặc định khi so sánh là 256 và có thể nhập bội số của 32 từ 128 đến 512. Các thuật toán được chọn dùng cùng một kích thước. Toàn bộ ảnh hoặc ROI đã chọn được đổi kích thước thành hình vuông tương ứng. Kích thước lớn hơn thường cần nhiều bộ nhớ và thời gian xử lý hơn.</p>
+<p>ATSAnomaly PaDiM dùng môi trường Anomalib 2.9.0 riêng, có thể cài thêm. Swift S cần trọng số mô hình giáo viên có sẵn trên máy. Khi chọn GPU, các thuật toán dùng cùng một card. Thuật toán thiếu môi trường CUDA phù hợp sẽ báo lỗi. Cả ba dùng chung ROI hình chữ nhật hoặc vành khăn. Màu bản đồ nhiệt dựa trên bộ OK hiệu chuẩn của từng thuật toán. Điểm và ngưỡng nằm trong báo cáo.</p>
+<p>Chọn thuật toán đã hoàn tất và nhấn Dùng để suy luận để mở phần suy luận bất thường, hoặc nhấn Xuất mô hình đã chọn để lưu gói. Giữ nguyên cả thư mục khi di chuyển hoặc chia sẻ, rồi chọn <code>model.atsanomaly.json</code> trên trang suy luận bất thường. Ngưỡng phân loại ảnh và ngưỡng mặt nạ điểm ảnh trong gói là ngưỡng gốc khi hệ số bằng 1. Máy đích cần có môi trường Anomalib phù hợp để dùng gói PaDiM.</p></div>
 
             </div>
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">Tài liệu ATSVisionTrainer · Windows · V1.0.1 / Build 20261123.1 · Đối chiếu tham số với cấu hình cuối cùng và nhật ký của lần chạy</p>
+<hr><p class="help-footer">Tài liệu ATSVisionTrainer · Windows · V1.0.4 / Build 20261210.1 · Đối chiếu tham số với cấu hình cuối cùng và nhật ký của lần chạy</p>
 
         </footer>
 
@@ -281,7 +297,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "T\u00e0i li\u1ec7u ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 \u0110\u1ed1i chi\u1ebfu tham s\u1ed1 v\u1edbi c\u1ea5u h\u00ecnh cu\u1ed1i c\u00f9ng v\u00e0 nh\u1eadt k\u00fd c\u1ee7a l\u1ea7n ch\u1ea1y", "found": "T\u00ecm th\u1ea5y {0} k\u1ebft qu\u1ea3", "language": "Ng\u00f4n ng\u1eef t\u00e0i li\u1ec7u", "missing_body": "D\u00f9ng thanh \u0111i\u1ec1u h\u01b0\u1edbng ho\u1eb7c quay l\u1ea1i trang ch\u1ee7 tr\u1ee3 gi\u00fap.", "missing_title": "Kh\u00f4ng t\u00ecm th\u1ea5y trang tr\u1ee3 gi\u00fap", "not_found": "Kh\u00f4ng t\u00ecm th\u1ea5y k\u1ebft qu\u1ea3. H\u00e3y th\u1eed t\u1eeb kh\u00f3a kh\u00e1c.", "search_error": "Kh\u00f4ng t\u1ea3i \u0111\u01b0\u1ee3c ch\u1ec9 m\u1ee5c t\u00ecm ki\u1ebfm. H\u00e3y ki\u1ec3m tra k\u1ebft n\u1ed1i v\u00e0 t\u1ea3i l\u1ea1i trang."};</script>
+<script>window.helpTranslations = {"footer": "T\u00e0i li\u1ec7u ATSVisionTrainer \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 \u0110\u1ed1i chi\u1ebfu tham s\u1ed1 v\u1edbi c\u1ea5u h\u00ecnh cu\u1ed1i c\u00f9ng v\u00e0 nh\u1eadt k\u00fd c\u1ee7a l\u1ea7n ch\u1ea1y", "found": "T\u00ecm th\u1ea5y {0} k\u1ebft qu\u1ea3", "language": "Ng\u00f4n ng\u1eef t\u00e0i li\u1ec7u", "missing_body": "D\u00f9ng thanh \u0111i\u1ec1u h\u01b0\u1edbng ho\u1eb7c quay l\u1ea1i trang ch\u1ee7 tr\u1ee3 gi\u00fap.", "missing_title": "Kh\u00f4ng t\u00ecm th\u1ea5y trang tr\u1ee3 gi\u00fap", "not_found": "Kh\u00f4ng t\u00ecm th\u1ea5y k\u1ebft qu\u1ea3. H\u00e3y th\u1eed t\u1eeb kh\u00f3a kh\u00e1c.", "search_error": "Kh\u00f4ng t\u1ea3i \u0111\u01b0\u1ee3c ch\u1ec9 m\u1ee5c t\u00ecm ki\u1ebfm. H\u00e3y ki\u1ec3m tra k\u1ebft n\u1ed1i v\u00e0 t\u1ea3i l\u1ea1i trang."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

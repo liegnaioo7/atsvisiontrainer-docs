@@ -177,6 +177,10 @@
 
             <li class="nav-item" data-bs-level="1"><a href="#_1" class="nav-link">数据集准备</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#atsvision-scout" class="nav-link">ATSVision Scout 文本引导筛查</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">现代目标检测、实例分割和旋转框检测</a>
               <ul class="nav flex-column">
               </ul>
@@ -205,6 +209,11 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="_1">数据集准备<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="atsvision-scout">ATSVision Scout 文本引导筛查<a class="headerlink" href="#atsvision-scout" title="Permanent link">&para;</a></h2>
+<p>在项目数据集页导入图片，点击“文本引导筛查”，输入一个筛查对象，例如裂纹。常见缺陷会自动匹配英文提示，自定义缺陷可补充英文短语。选择 CPU 或可用的 NVIDIA GPU，设置候选阈值后开始。此功能离线运行，启用重叠切片可保留细部，耗时会增加。</p>
+<p>疑似图片按候选分数排序，未命中的图片保留待复核。预览可取消勾选误报框。普通目标检测项目可确认并保存勾选的矩形框，异常检测项目可确认 NG 并将图片放入测试集。分类、实例分割和旋转框项目可打开对应图片继续手工标注。运行筛查本身不会修改标注。</p>
+<p>筛查结束后，展开“候选标签”查看本次各标签的框数。勾选某个标签的“隐藏”后，所有图片上的同标签候选框都从预览和标注保存中排除。取消勾选可恢复显示，逐框取消勾选的状态会保留。</p>
+<p>在“离线词库”选择常用缺陷或按分类浏览。搜索会匹配所有分类，支持“披锋”“缺肉”等别名以及英文提示词。选择词条后会自动填写筛查对象和英文提示词，两项均可单独修改。保存目标检测标注时使用“筛查对象”作为类别名。漏装螺丝、错装、反装和漏贴标签只能根据可见线索提供候选，请对照标准件人工核对位置、数量或方向。</p>
 <h2 id="_2">现代目标检测、实例分割和旋转框检测<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>选择包含 <code>data.yaml</code> 的数据集根目录；旋转框页面也允许输入 YAML 路径。YAML 中指定训练集、验证集和类别映射。图片与标签须一一对应，类别编号从 0 开始且与类别表一致。</p>
 <pre><code class="language-text">dataset/
@@ -267,7 +276,7 @@
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer 在线文档 · Windows 版 · V1.0.1 / Build 20261123.1 · 参数以实验最终配置和日志为准</p>
+<hr><p class="help-footer">ATSVisionTrainer 在线文档 · Windows 版 · V1.0.4 / Build 20261210.1 · 参数以实验最终配置和日志为准</p>
 
         </footer>
 
@@ -278,7 +287,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u5728\u7ebf\u6587\u6863 \u00b7 Windows \u7248 \u00b7 V1.0.1 / Build 20261123.1 \u00b7 \u53c2\u6570\u4ee5\u5b9e\u9a8c\u6700\u7ec8\u914d\u7f6e\u548c\u65e5\u5fd7\u4e3a\u51c6", "found": "\u627e\u5230 {0} \u6761\u7ed3\u679c", "language": "\u6587\u6863\u8bed\u8a00", "missing_body": "\u8bf7\u4ece\u5de6\u4fa7\u5bfc\u822a\u6216\u5e2e\u52a9\u9996\u9875\u8fdb\u5165\u3002", "missing_title": "\u6ca1\u6709\u627e\u5230\u8fd9\u4e2a\u5e2e\u52a9\u9875\u9762", "not_found": "\u672a\u627e\u5230\u5339\u914d\u5185\u5bb9\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002", "search_error": "\u65e0\u6cd5\u8bfb\u53d6\u641c\u7d22\u7d22\u5f15\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u5237\u65b0\u9875\u9762\u3002"};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer \u5728\u7ebf\u6587\u6863 \u00b7 Windows \u7248 \u00b7 V1.0.4 / Build 20261210.1 \u00b7 \u53c2\u6570\u4ee5\u5b9e\u9a8c\u6700\u7ec8\u914d\u7f6e\u548c\u65e5\u5fd7\u4e3a\u51c6", "found": "\u627e\u5230 {0} \u6761\u7ed3\u679c", "language": "\u6587\u6863\u8bed\u8a00", "missing_body": "\u8bf7\u4ece\u5de6\u4fa7\u5bfc\u822a\u6216\u5e2e\u52a9\u9996\u9875\u8fdb\u5165\u3002", "missing_title": "\u6ca1\u6709\u627e\u5230\u8fd9\u4e2a\u5e2e\u52a9\u9875\u9762", "not_found": "\u672a\u627e\u5230\u5339\u914d\u5185\u5bb9\uff0c\u8bf7\u6362\u4e00\u4e2a\u5173\u952e\u8bcd\u3002", "search_error": "\u65e0\u6cd5\u8bfb\u53d6\u641c\u7d22\u7d22\u5f15\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u8fde\u63a5\u5e76\u5237\u65b0\u9875\u9762\u3002"};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">

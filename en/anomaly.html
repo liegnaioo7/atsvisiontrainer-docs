@@ -185,6 +185,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#atsanomaly-swift" class="nav-link">ATSAnomaly Swift</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#roi-tiling-and-calibration" class="nav-link">ROI, tiling and calibration</a>
               <ul class="nav flex-column">
               </ul>
@@ -197,6 +201,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#anomaly-comparison" class="nav-link">Anomaly comparison</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
         </ul>
@@ -205,7 +213,7 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="atsanomaly-anomaly-detection">ATSAnomaly anomaly detection<a class="headerlink" href="#atsanomaly-anomaly-detection" title="Permanent link">&para;</a></h1>
-<p>Suitable for building a memory bank from normal OK images only, then identifying new images that deviate from the normal distribution. The current implementation uses the PatchCore method, without multi-epoch gradient training as in ordinary classification.</p>
+<p>ATSAnomaly offers a feature-bank architecture and ATSAnomaly Swift. Both learn from OK product samples and support the same ROI, tiling and OK/NG evaluation workflow.</p>
 <h2 id="training-and-calibration-data">Training and calibration data<a class="headerlink" href="#training-and-calibration-data" title="Permanent link">&para;</a></h2>
 <p>Training and independent calibration directories must contain only OK images. If calibration is blank, images are deduplicated by content and approximately 20% is held out using fixed random seed 42; at least 3 distinct images are required. Calibration images do not enter the memory bank; content duplicates between training and independent calibration cause an error.</p>
 <p>Thresholds estimated only from OK images cannot establish defect recall, false-positive rate or production accuracy. Validate business performance using independent OK/NG samples.</p>
@@ -245,7 +253,10 @@
 </tbody>
 </table>
 <p>The final coreset size is <code>min(coreset feature limit, max(1, int(candidate feature count × retention fraction)))</code>. Larger memory banks and image sizes generally increase RAM, GPU memory and inference computation requirements.</p>
-<p>This page has no learning rate, optimizer, epochs or early stopping settings. Progress consists of normal feature extraction, coreset sampling and OK threshold calibration.</p>
+<p>ATSAnomaly Feature Bank progresses through normal feature extraction, coreset sampling, and OK threshold calibration. It requires no learning rate or epoch setting.</p>
+<h2 id="atsanomaly-swift">ATSAnomaly Swift<a class="headerlink" href="#atsanomaly-swift" title="Permanent link">&para;</a></h2>
+<p>Select ATSAnomaly Swift under Architecture, then choose S (Small) or M (Medium). The application fills in the matching local teacher weights when available. S defaults to <code>Anomaly/teacher/swift-teacher.pth</code> and M to <code>Anomaly/teacher/swift-teacher-m.pth</code>. You may also select a local checkpoint of the matching size. Training runs offline. The model stores its size for automatic detection during inference.</p>
+<p>Swift defaults to an input size of 256, batch size 1, 5000 training steps, and learning rate 0.0001. Input size must be a multiple of 32 from 128 to 1024. The optional regularization folder provides non-product images and must be separate from training and calibration. Leave it blank to omit this term. Loss and learning rate are logged per step. Held-out OK images calibrate the thresholds.</p>
 <h2 id="roi-tiling-and-calibration">ROI, tiling and calibration<a class="headerlink" href="#roi-tiling-and-calibration" title="Permanent link">&para;</a></h2>
 <p>Click Select ROI visually and open a reference image with the same viewpoint as the training data. Drag to draw a rectangle, then drag its edges or corners to resize it. Percentages and the on-image selection stay synchronized. Shaded areas lie outside the inspection region. Full image restores the whole-image selection. Apply ROI enables ROI and writes the selection back to the training page; cancelling preserves the previous settings. The reference image locates the inspection region; training images are determined by the training folder.</p>
 <p>ROI is disabled by default. Its left, top, right and bottom boundaries are percentages of original width and height, defaulting to 0, 0, 100, 100. The ROI is cropped before tiling. Tiling is disabled by default; when enabled, defaults are a 512-pixel tile size and 0.25 overlap. Each tile is resized to the model input size. Extra edge tiles ensure coverage; regions smaller than a tile use their actual dimensions. Overlaps use the maximum anomaly response. Heatmaps and masks map back to original coordinates. The overlay preserves the original image outside the ROI, and anomaly area ratios count only pixels inside the ROI.</p>
@@ -254,8 +265,8 @@
 <p>ROI, tiling and neighbor count are saved in the model and loaded automatically for inference and evaluation. Ring ROI models use v3. The app also supports v2 and v1 models, with v1 processing the full image. Tiling adds feature extraction and inference time. The coreset is bounded by the candidate cap, sampling ratio and memory bank limit.</p>
 <h2 id="thresholds-and-inference">Thresholds and inference<a class="headerlink" href="#thresholds-and-inference" title="Permanent link">&para;</a></h2>
 <p>In Anomaly inference, select an existing model from Training history models or browse for a local model file. The list includes anomaly detection records whose model files still exist. To import older experiments, add their history directory on the Training history page, then refresh the model list. After inference, Latest inference results shows the actual output directory; use the adjacent Open results directory button to open it. Each run is saved in a new timestamped subdirectory under Results directory.</p>
-<p>The model is saved as <code>model.patchcore.pt</code>. Use Anomaly inference validation on this page for inference, with a single image or image folder.</p>
-<p>Anomaly scores are feature distances rather than probabilities and need not lie within 0–1. Image decision and pixel mask multipliers both default to 1: values below 1 are more sensitive and above 1 more permissive. An image score reaching the image threshold is NG. The pixel multiplier adjusts the mask independently; a multiplier selected in test evaluation applies only to the image decision.</p>
+<p>Open either model from Anomaly inference on this page. A single image or an image folder is supported. Swift models are saved as <code>model.swift.pt</code>.</p>
+<p>Anomaly scores have different meanings and scales across the architectures. Neither is a probability. The image and pixel-mask multipliers both default to 1. Below 1 is more sensitive and above 1 is more permissive. Images that reach the image threshold are NG. The pixel multiplier controls mask coverage. Evaluation applies the selected multiplier only to the image decision.</p>
 <p>Results include OK/NG, anomaly scores, heatmaps, overlays, masks, raw score maps and JSON/CSV. The output directory must not be inside the input image directory, preventing generated results from becoming inputs again.</p>
 <p>This model format is not a generic ONNX, ordinary classification PT or classic inference model; do not select it on the main Model inference validation page. CPU and single NVIDIA GPU execution both use the independent anomaly detection environment.</p>
 <p>After inference, open Compare results to view originals, heatmaps, overlays and masks side by side. In the enlarged comparison, press ← / → or click Previous or Next to browse using the gallery’s current filter and sort order.</p>
@@ -264,13 +275,18 @@
 <p>Multipliers default to 0.5 through 1.5 with a step of 0.1. Values are generated by adding the step to the start; the end is not appended automatically. Up to 201 multipliers can be compared. Each image is scored once. The effective threshold is the original model image threshold multiplied by the multiplier; a score greater than or equal to it is classified as NG. Evaluation helps choose an inference multiplier and does not overwrite the model file.</p>
 <p>NG is the positive class. A missed defect is NG classified as OK; a false alarm is OK classified as NG. NG recall is TP / (TP + FN), OK false alarm rate is FP / (FP + TN), and NG precision is TP / (TP + FP). Precision is shown as “—” when no images are predicted NG. F1 is the harmonic mean of precision and recall. Evaluation is at image level and does not measure pixel-level segmentation accuracy.</p>
 <p>The results directory contains <code>evaluation.json</code>, the threshold comparison table <code>threshold_comparison.csv</code>, and per-image scores in <code>evaluation_scores.csv</code>. The per-image table records the true OK/NG label, anomaly score, and prediction at the original multiplier 1. Select a comparison row and click Use selected multiplier for inference to apply it to the same model. Evaluate again after changing models. After choosing a threshold, confirm missed defects and false alarms on a separate acceptance dataset.</p>
-<p>See the <a href="reference/parameters.html#anomaly">anomaly parameter table</a> for complete ranges.</p></div>
+<p>See the <a href="reference/parameters.html#anomaly">anomaly parameter table</a> for complete ranges.</p>
+<h2 id="anomaly-comparison">Anomaly comparison<a class="headerlink" href="#anomaly-comparison" title="Permanent link">&para;</a></h2>
+<p>Open Anomaly comparison in the sidebar. Import a reviewed project or select separate OK training, OK test and NG test folders. The software reserves some OK training images for calibration and shares the split across algorithms. Filter the results for false alarms or missed defects, then double-click to compare the original with each heatmap. Use Open saved comparison to reopen a saved <code>summary.json</code>.</p>
+<p>The comparison input size defaults to 256 and accepts multiples of 32 from 128 to 512. All selected algorithms use the same size. The whole image or selected ROI is resized to a square of that size. Larger sizes typically use more memory and take longer to process.</p>
+<p>ATSAnomaly PaDiM uses an optional separate Anomalib 2.9.0 runtime. Swift S requires local teacher weights. With GPU selected, all algorithms use the same card, and an algorithm without a suitable CUDA runtime reports a failure. All three algorithms share rectangular and ring ROIs. Heatmap colors use each algorithm’s OK calibration set. See the report for scores and thresholds.</p>
+<p>Select a completed algorithm and choose Use for inference to open anomaly inference, or choose Export selected model to save a model package. Keep the whole folder when moving or sharing it, and select <code>model.atsanomaly.json</code> on the anomaly inference page. The package’s image decision and pixel mask thresholds are the baselines for a multiplier of 1. The target computer also needs the appropriate Anomalib runtime for PaDiM packages.</p></div>
 
             </div>
         </div>
 
         <footer class="col-md-12">
-<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.1 / Build 20261123.1 · Verify parameters against the effective experiment configuration and logs</p>
+<hr><p class="help-footer">ATSVisionTrainer online documentation · Windows · V1.0.4 / Build 20261210.1 · Verify parameters against the effective experiment configuration and logs</p>
 
         </footer>
 
@@ -281,7 +297,7 @@
         </script>
         <script src="js/base.js"></script>
         <script src="assets/help-search.js"></script>
-<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.1 / Build 20261123.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
+<script>window.helpTranslations = {"footer": "ATSVisionTrainer online documentation \u00b7 Windows \u00b7 V1.0.4 / Build 20261210.1 \u00b7 Verify parameters against the effective experiment configuration and logs", "found": "{0} results found", "language": "Documentation language", "missing_body": "Use the navigation or return to the help home page.", "missing_title": "Help page not found", "not_found": "No matching content. Try another keyword.", "search_error": "Cannot load the search index. Check your connection and refresh this page."};</script>
 
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
